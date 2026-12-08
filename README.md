@@ -1,92 +1,57 @@
-<img width="100%" src="https://raw.githubusercontent.com/jamesnagar11/jamesnagar11/main/stack.svg" alt="Prince James Nagar • Full-stack development, distributed systems and AI • Computer Science at IIIT Bhagalpur" />
+<img width="100%" src="https://raw.githubusercontent.com/jamesnagar11/jamesnagar11/main/night.svg" alt="James Nagar. A train rolls through the city at 1:37 AM. On the left rooftop, six windows glow in this order: on, off, on, off, on, off. A cat watches from the other roof." />
 
-<p align="center">
-  <a href="https://linkedin.com/in/princejamesnagar"><b>LinkedIn ↗</b></a>　 · 　<a href="https://leetcode.com/u/james007_nagar"><b>LeetCode ↗</b></a>　 · 　<a href="#selected-work"><b>Projects</b></a>　 · 　<a href="#debug-room"><b>Debug room ↓</b></a>
-</p>
+<p align="center"><a href="https://linkedin.com/in/princejamesnagar">LinkedIn</a>　✦　<a href="https://leetcode.com/u/james007_nagar">LeetCode</a>　✦　<a href="https://github.com/jamesnagar11/?tab=repositories">Repositories</a>　✦　<a href="#last-train">Last train ↘</a></p>
 
-I’m James. After solving **1,250+ problems** on LeetCode and reaching **Knight**, I got curious about the other side of the **Submit** button. How does a judge run everyone’s code at once and still send each verdict to the right browser?
+**Hey, I’m James.** I’ve solved 1,250+ problems on LeetCode. Eventually I wanted to know how a thousand people could hit **Submit** at once and still get the right verdict back. So I [built the judge](https://github.com/jamesnagar11/codesaga).
 
-I built [CodeSaga](https://github.com/jamesnagar11/codesaga) to find out.
+Right now I’m trying to teach a local voice assistant that **“haan, ek second…”** is a pause, not the end of my sentence. My entire GPU budget is 4 GB of VRAM. The assistant and I are both learning patience.
 
-## Selected work
+### Inside the repos
 
-### 01　[CodeSaga ↗](https://github.com/jamesnagar11/codesaga)　·　Distributed code judge
-
-A thousand people reading a problem and a thousand people submitting code put pressure on different parts of the system. I scale the Socket.IO gateways by **active connections** and the execution workers by **Redis Streams backlog**. Redis Pub/Sub carries verdicts back across gateways.
-
-> **1,000 simultaneous submissions in ~12 seconds** with 50 workers, compared with ~4–5 minutes on a single core in my [project benchmark](https://github.com/jamesnagar11/codesaga#-performance--scale-metrics).
-
-[Architecture sketches](https://github.com/jamesnagar11/codesaga/tree/main/diagram) · [Database schema](https://github.com/jamesnagar11/codesaga/tree/main/prisma) · [Deployment workflows](https://github.com/jamesnagar11/codesaga/tree/main/.github/workflows)
-
-### 02　[AmazonHelp Agent ↗](https://github.com/jamesnagar11/amazonhelp-agent)　·　Retrieval and evaluation
-
-What should a support agent do when the first search misses? I built a LangGraph workflow that rewrites queries, retrieves support examples from Qdrant and can escalate a case to a person.
-
-[Follow the agent logic](https://github.com/jamesnagar11/amazonhelp-agent/tree/main/agent) · [Inspect evaluation results](https://github.com/jamesnagar11/amazonhelp-agent/tree/main/evaluation_results)
-
-### 03　[Token Bridge ↗](https://github.com/jamesnagar11/token-bridge)　·　Cross-chain infrastructure
-
-I built a two-way ERC-20 bridge between Ethereum Sepolia and Polygon Amoy. An indexer watches contract events and queues the work needed to mint or release tokens on the other chain.
-
-[Read the contracts](https://github.com/jamesnagar11/token-bridge/tree/main/contracts) · [Trace the indexer](https://github.com/jamesnagar11/token-bridge/tree/main/indexer)
-
-## Toolbox
-
-| | Tools I use |
+| Repo | Where I’d start |
 | :--- | :--- |
-| **Applications** | TypeScript · React · Next.js · Node.js · FastAPI |
-| **Data & messaging** | PostgreSQL · Prisma · Redis Streams · Socket.IO |
-| **Infrastructure** | Docker · Kubernetes · KEDA · Prometheus |
-| **AI & audio** | Python · LangGraph · Qdrant · WebRTC · Whisper |
-
-## Currently building
-
-**A local voice assistant for Hindi and English.** My toughest test is a mid-sentence pause. Can I give the speaker time to think and still get the first word of the reply out quickly? I’m experimenting with voice activity detection and streaming speech on a laptop with 4 GB of VRAM.
-
-## Debug room
+| **[CodeSaga](https://github.com/jamesnagar11/codesaga)** | [Start with my hand-drawn architecture](https://github.com/jamesnagar11/codesaga/blob/main/diagram/handmade.png) → [see the benchmark](https://github.com/jamesnagar11/codesaga#-performance--scale-metrics). A burst of 1,000 submissions took ~12 seconds with 50 workers. |
+| **[AmazonHelp](https://github.com/jamesnagar11/amazonhelp-agent)** | [Read the evaluation results](https://github.com/jamesnagar11/amazonhelp-agent/blob/main/evaluation_results/evaluation_results.json) before you [look at the agent](https://github.com/jamesnagar11/amazonhelp-agent/tree/main/agent). Which replies would you trust enough to send? |
+| **[Token Bridge](https://github.com/jamesnagar11/token-bridge)** | Follow an event from [the listener](https://github.com/jamesnagar11/token-bridge/blob/main/indexer/src/event-listener.ts) to [the processor](https://github.com/jamesnagar11/token-bridge/blob/main/indexer/src/processor.ts) as tokens move between two testnets. |
 
 <details>
-<summary><b>▶ Run incident #042</b>　 · 　Can you find the bottleneck?</summary>
+<summary><b>Why two autoscalers?</b>　A 30-second engineering note</summary>
 
-A contest just started. Verdicts are getting slower. You can scale one service.
+A thousand open tabs and a thousand submissions look like the same crowd. They need very different resources.
 
-~~~text
-gateway connections     2,100 / 10,000
-oldest queued job       38 s and climbing
-execution workers       8 / 8 busy
-database write p95      6 ms
-~~~
+I use **active sockets** from Prometheus to scale the gateways and **Redis Streams lag** to scale the execution workers. Redis Pub/Sub gets the verdict back to the gateway holding the browser connection.
 
-<details><summary>A · Add Socket.IO gateways</summary>
-
-The gateways have room for more connections. Check where submissions are waiting.
+The counterintuitive part: a busy contest lobby can need more gateways while the execution workers sit idle.
 
 </details>
 
-<details><summary>B · Add execution workers</summary>
+### Last train
 
-**Accepted ✓** All eight workers are busy and the oldest job keeps getting older. Add workers, then check whether queue age falls. That second step tells you whether the fix worked.
+Six windows on the left rooftop hide the train number. Read them left to right in binary. **Lit = 1**, dark = 0. Which train are you taking?
 
-<details><summary>Unlock bonus level</summary>
+<details><summary>🚃　21</summary>
 
-What if the queue drains but verdicts still arrive late? Trace a submission ID from worker completion to Pub/Sub delivery to the browser. The time gap tells you where to look next.
-
-</details>
+Right platform, wrong direction. You read the windows from the cat’s side. Try again from the left.
 
 </details>
 
-<details><summary>C · Add a database replica</summary>
+<details><summary>🚃　42</summary>
 
-A read replica helps with reads. The clue here is the growing wait before execution even starts.
+**Ticket accepted.** 101010₂ = 32 + 8 + 2. You stayed up long enough to unlock sunrise.
+
+<img width="100%" src="https://raw.githubusercontent.com/jamesnagar11/jamesnagar11/main/sunrise.svg" alt="Sunrise over the city. All tests passed. Okay, now I can sleep." />
+
+<details><summary>Pet the rooftop cat</summary>
+
+<code>purr request approved ✓</code>　You now have read-only access to the cardboard box.
+
+</details>
+</details>
+
+<details><summary>🚃　63</summary>
+
+That’s every window lit. Nobody on this street can afford that electricity bill.
 
 </details>
 
-</details>
-
-<details><summary><code>sudo cat .secret</code></summary>
-
-Permission granted. You found the second exit. Try the [source of this README](https://github.com/jamesnagar11/jamesnagar11/blob/main/README.md?plain=1) and search for `0x2A`.
-
-</details>
-
-<!-- 0x2A • You made it to the source. The answer is 42, but the real question is why it passed locally. -->
+<!-- If you're reading the source, you're already on the maintenance crew. The cat owns production. -->
