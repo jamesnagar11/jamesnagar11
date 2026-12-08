@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="322" viewBox="0 0 1080 322" role="img" aria-labelledby="title desc">
+<title id="title">Prince James Nagar • Full-stack developer</title><desc id="desc">Distributed systems and applied AI. Animated packets travel through an isometric server stack.</desc>
+<defs>
+<radialGradient id="sky" cx="80%" cy="52%" r="69%"><stop stop-color="#18345c"/><stop offset="1" stop-color="#090e20"/></radialGradient>
+<pattern id="grid" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 14L28 0 56 14 28 28Z" fill="none" stroke="#698af1" stroke-opacity=".16"/></pattern>
+<linearGradient id="fade"><stop stop-color="#090e20"/><stop offset="1" stop-color="#090e20" stop-opacity="0"/></linearGradient>
+<linearGradient id="lid" x2="1" y2="1"><stop stop-color="#374787"/><stop offset="1" stop-color="#162346"/></linearGradient>
+<g id="node" stroke-linejoin="round"><path d="M-105 0L0 51 105 0V23L0 74 -105 23Z" fill="#101a38" stroke="#829df7" stroke-width="1.6"/><path d="M0 51L105 0V23L0 74Z" fill="#213361" stroke="#829df7"/><path d="M-105 0L0 -51 105 0 0 51Z" fill="url(#lid)" stroke="#aec3ff" stroke-width="1.8"/><path d="M-90 18l20 10m6 3 6 3" stroke="#67ffda" stroke-width="4" stroke-linecap="round"/><path d="M15 55l74 -36" stroke="#768bff" stroke-width="3"/></g>
+<style>.packet{stroke-dasharray:9 245;animation:route 3.6s linear infinite}.pulse{animation:blink 1.8s ease-in-out infinite alternate}@keyframes route{to{stroke-dashoffset:-254}}@keyframes blink{to{opacity:.28}}@media(prefers-reduced-motion:reduce){.packet,.pulse{animation:none}}</style></defs>
+<rect width="1080" height="322" rx="20" fill="url(#sky)"/><rect x="540" width="540" height="322" rx="20" fill="url(#grid)"/><rect x="540" width="215" height="322" fill="url(#fade)"/>
+<g fill="none" stroke="#537bd2" stroke-width="2"><path id="wire" d="M640 226l85 -42 117 57 113 -55 100 49M665 88l80 39 104 -51 74 36 105 -51"/><use href="#wire" class="packet" stroke="#70ffda" stroke-width="4"/></g>
+<g transform="translate(844 197)"><use href="#node"/><use href="#node" y="-48"/><use href="#node" y="-96"/><g transform="translate(0 -96) scale(1 .51) rotate(45)" fill="none" stroke="#69fbdc"><rect x="-32" y="-32" width="64" height="64" rx="7" stroke-width="3"/><rect class="pulse" x="-19" y="-19" width="38" height="38" rx="4" fill="#69fbdc"/></g></g>
+<g font-family="'Courier New',monospace" font-weight="bold" font-size="17" fill="#70f2d3"><text x="50" y="65" letter-spacing="2">~/jamesnagar11</text><path class="pulse" stroke="#70f2d3" stroke-width="3" d="M228 66h12"/><text x="51" y="266" letter-spacing="2">IIIT BHAGALPUR  /  COMPUTER SCIENCE</text></g>
+<g font-family="Arial,Helvetica,sans-serif"><text x="46" y="149" font-size="61" letter-spacing="-2.5" font-weight="700" fill="#f5f7ff">Prince James Nagar</text><text x="50" y="199" font-size="25" fill="#bed0ff">Full-stack development · Distributed systems · AI</text></g></svg>
